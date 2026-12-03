@@ -138,7 +138,7 @@ h2 { margin: 0 0 22px; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }
 #contact .cactus { position: absolute; right: 18%; bottom: 96px; }
 #contact .wrap.corps { position: relative; padding-top: 48px; padding-bottom: 72px; }
 #contact h2 { margin: 0 0 18px; max-width: 12ch; font-size: clamp(46px, 6.4vw, 96px); line-height: 0.95; color: var(--creme-clair); }
-#contact .intro { margin: 0 0 36px; max-width: 40ch; font-size: 20px; }
+#contact .intro { margin: 0 0 36px; max-width: none; font-size: 20px; }
 .contact-btn { background: var(--creme-clair); color: var(--texte); padding: 15px 26px; font-size: 17px; }
 .contact-btn:nth-child(2) { border-radius: 34px 24px 36px 26px / 24px 32px 26px 34px; }
 .contact-btn.contour { background: transparent; border: 2px solid var(--creme-clair); color: var(--creme-clair); padding: 13px 24px; border-radius: 24px 32px 26px 34px / 32px 24px 30px 26px; }

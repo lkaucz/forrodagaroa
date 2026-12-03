@@ -164,6 +164,17 @@ footer .copy { font-size: 14px; }
   .galerie .haute { height: 420px; }
   .agenda { padding: 40px 32px; }
 }
+/* ===== ANIMAÇÕES ===== */
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(6deg); }
+}
+@keyframes respirar {
+  0%, 100% { border-radius: 58% 42% 38% 62% / 46% 52% 48% 54%; }
+  50%      { border-radius: 44% 56% 52% 48% / 56% 42% 58% 44%; }
+}
+.soleil { animation: flutuar 6s ease-in-out infinite; }
+.photo-hero .blob { animation: respirar 9s ease-in-out infinite; }
 
 /* Frase sobre a formação (trio ou quartet) */
 .musiciens .formation { margin: -24px 0 40px; max-width: 60ch; font-size: 19px; color: var(--moutarde-texte); font-weight: 600; }

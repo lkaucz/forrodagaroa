@@ -164,3 +164,6 @@ footer .copy { font-size: 14px; }
   .galerie .haute { height: 420px; }
   .agenda { padding: 40px 32px; }
 }
+
+/* Frase sobre a formação (trio ou quartet) */
+.musiciens .formation { margin: -24px 0 40px; max-width: 60ch; font-size: 19px; color: var(--moutarde-texte); font-weight: 600; }

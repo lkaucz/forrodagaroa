@@ -14,12 +14,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<script>
-  const obs = new IntersectionObserver(entradas => {
-    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
-</script>
 <body>
 
 <!-- ===== EN-TÊTE ===== -->
@@ -75,7 +69,7 @@
     <svg class="feuille-2 deco" aria-hidden="true" width="140" height="280" viewBox="0 0 100 200"><path d="M52,2 C88,38 104,96 86,146 C74,180 60,198 50,199 C38,198 24,182 14,148 C-2,96 14,42 52,2 Z" fill="#E5AE45"/></svg>
     <img src="img/clari-noir-blanc.jpg" alt="Clari au chant et au triangle, noir et blanc">
   </div>
-  <div class="texte">
+  <div class="texte revelar">
     <h2>Un bal forró, un lieu de danse et de partage</h2>
     <p>Le forró est bien plus qu’un genre musical : c’est un bal où <strong>la danse</strong> tisse un lien entre les musiciens et le public, dans un esprit de fête et de partage.</p>
     <p class="dernier">Nous faisons partie d’un réseau de danseurs actif à Nantes, dans la région et partout en France, réuni notamment autour de <a href="https://www.ritmobrasil.org/group/forro-da-garoa.r6fccpc9" target="_blank" rel="noopener" style="font-weight:700">Ritmo Brasil</a>.</p>
@@ -94,28 +88,28 @@
 <svg class="vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,52 C160,22 260,64 420,56 C580,48 640,14 800,24 C960,34 1000,70 1160,66 C1300,62 1360,36 1440,40 L1440,90 L0,90 Z" fill="#2F4A3A"/></svg>
 <section id="musiciens" class="musiciens">
   <div class="wrap">
-    <h2>Les musiciens</h2>
-    <p class="formation">Selon l’événement, le bal se joue en trio ou en quartet.</p>
+    <h2 class="revelar">Les musiciens</h2>
+    <p class="formation revelar">Selon l’événement, le bal se joue en trio ou en quartet.</p>
     <div class="grille-musiciens">
-      <article>
+      <article class="revelar">
         <img src="img/clari.jpg" alt="Clari au chant" loading="lazy">
         <h3>Clari</h3>
         <p class="role">Chant et percussions</p>
         <p class="bio">Née à Rio, avec des racines à Bahia. Diplômée en éducation musicale, formée au chant lyrique au Conservatoire royal de Mons, elle enseigne aujourd’hui le chant à Nantes.</p>
       </article>
-      <article>
+      <article class="revelar" style="transition-delay:.15s">
         <img src="img/seba-sanfona.jpg" alt="Seba Sanfona à l’accordéon" loading="lazy">
         <h3>Seba Sanfona</h3>
         <p class="role">Accordéon et chant</p>
         <p class="bio">Accordéoniste passionné de musiques brésiliennes, au jeu entraînant inspiré des grands maîtres de la sanfona. Il a joué avec Forró Belém et Forró Padana.</p>
       </article>
-      <article>
+      <article class="revelar" style="transition-delay:.3s">
         <img src="img/leo-luquezi.jpg" alt="Léo Luquezi à la zabumba" loading="lazy">
         <h3>Léo Luquezi</h3>
         <p class="role">Zabumba, percussions et chant</p>
         <p class="bio">Né à Amparo (São Paulo), percussionniste des rythmes traditionnels brésiliens. Il joue aussi avec Choro de Nantes et Roda-Vida de Samba, et anime des stages de percussions.</p>
       </article>
-      <article>
+      <article class="revelar" style="transition-delay:.45s">
         <img src="img/leo-correa.jpg" alt="Léo Corrêa à la rabeca" loading="lazy">
         <h3>Léo Corrêa</h3>
         <p class="role">Rabeca, chant et percussions</p>
@@ -128,11 +122,11 @@
 
 <!-- ===== PHOTOS ===== -->
 <section id="photos" class="wrap">
-  <div class="titre-ligne">
+  <div class="titre-ligne revelar">
     <h2>Photos</h2>
     <a href="#contact" style="font-weight:700">PLIEN DRIVE] →</a>
   </div>
-  <div class="galerie">
+  <div class="galerie revelar">
     <img class="large" src="img/groupe-plein-air.jpg" alt="Le groupe sur scène en plein air" loading="lazy">
     <img class="haute" src="img/clari-noir-blanc.jpg" alt="Clari au chant, noir et blanc" loading="lazy">
     <img src="img/concert-salle.jpg" alt="Le groupe en concert en salle" loading="lazy">
@@ -143,19 +137,19 @@
 <!-- ===== ÉCOUTER & VOIR ===== -->
 <section id="ecouter" class="wrap">
   <div class="videos-bloc">
-    <h2>Écouter &amp; voir</h2>
+    <h2 class="revelar">Écouter &amp; voir</h2>
     <div class="videos">
-      <a class="video video-1" href="#ecouter">
+      <a class="video video-1 revelar" href="#ecouter">
         <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#2B1A12"/></svg></span>
         <span>Vidéo live — [LIEN YOUTUBE]</span>
       </a>
-      <a class="video video-2" href="#ecouter">
+      <a class="video video-2 revelar" style="transition-delay:.15s" href="#ecouter">
         <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#2B1A12"/></svg></span>
         <span>Ambiance du bal — [LIEN YOUTUBE]</span>
       </a>
     </div>
   </div>
-  <aside class="agenda">
+  <aside class="agenda revelar" style="transition-delay:.3s">
     <h3>Prochains bals</h3>
     <ul>
       <li><strong> 2027 </strong>Bientôt annoncées</li>
@@ -169,7 +163,7 @@
 <svg class="vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 C150,40 250,26 400,38 C550,50 600,74 760,66 C920,58 980,22 1130,28 C1280,34 1370,58 1440,54 L1440,90 L0,90 Z" fill="#A94A2B"/></svg>
 <section id="contact">
   <div class="soleil deco" aria-hidden="true"></div>
-  <div class="wrap corps">
+  <div class="wrap corps revelar">
     <h2>Programmons un bal ensemble</h2>
     <p class="intro">Bars, festivals, associations, fêtes privées : écrivez-nous.</p>
     <div class="boutons">
@@ -184,5 +178,11 @@
   </footer>
 </section>
 
+<script>
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
+</script>
 </body>
 </html>

@@ -193,3 +193,9 @@ footer .copy { font-size: 14px; }
 
 .revelar { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
 .revelar.visivel { opacity: 1; transform: none; }
+
+/* Respeita quem pediu "reduzir movimento" no sistema — manter no FIM do arquivo */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revelar { opacity: 1; transform: none; }
+}

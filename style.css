@@ -60,7 +60,7 @@ header .logo img { height: 50px; display: block; }
 #top { padding-top: 24px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; }
 #top .texte { flex: 1 1 460px; min-width: 0; position: relative; z-index: 1; }
 .surtitre { margin: 0 0 20px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-fonce); }
-#top h1 { margin: 0 0 26px; font-size: clamp(50px, 6.6vw, 100px); line-height: 0.95; }
+#top h1 { margin: 0 0 26px; font-size: clamp(42px, 5.4vw, 84px); line-height: 0.98; }
 #top h1 span { color: var(--accent); }
 #top .intro { margin: 0 0 34px; max-width: 32ch; font-size: 20px; }
 .boutons { display: flex; flex-wrap: wrap; gap: 14px; }

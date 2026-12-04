@@ -152,8 +152,14 @@ footer .copy { font-size: 14px; }
 
 /* Mobile */
 @media (max-width: 860px) {
-  .deco { display: none; }
-  .photo-hero { padding: 0; }
+  /* Decorações menores e mais perto das fotos no celular */
+  .photo-hero { padding: 20px 10px 26px 18px; }
+  .photo-hero .blob { width: 92%; height: 90%; }
+  .photo-hero .soleil { width: 64px; height: 64px; top: -6px; right: 4%; }
+  #bal .visuel { padding: 14px; }
+  #bal .feuille-1 { width: 100px; height: 200px; left: -18px; top: -20px; }
+  #bal .feuille-2 { width: 76px; height: 152px; right: 20%; bottom: -22px; }
+  #contact .soleil { width: 64px; height: 64px; top: -40px; right: 6%; }
   .galerie { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; padding: 0; }
   .galerie .large { grid-column: span 2; height: auto; }
   .galerie .haute { grid-column: auto; grid-row: span 2; }

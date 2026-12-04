@@ -82,7 +82,7 @@ header .logo img { height: 50px; display: block; }
 #bal { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px; }
 #bal .visuel { flex: 1 1 400px; min-width: 0; position: relative; padding: 24px; }
 #bal .feuille-1 { position: absolute; left: -40px; top: -36px; transform: rotate(-24deg); }
-#bal .feuille-2 { position: absolute; right: 30%; bottom: -36px; transform: rotate(32deg); }
+#bal .feuille-2 { position: absolute; right: 16%; bottom: -36px; transform: rotate(32deg); }
 #bal .visuel img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; display: block; border-radius: 40% 60% 54% 46% / 34% 40% 60% 66%; }
 #bal .texte { flex: 1 1 460px; min-width: 0; }
 h2 { margin: 0 0 22px; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }

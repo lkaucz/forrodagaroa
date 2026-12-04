@@ -96,22 +96,33 @@
     <p class="formation revelar">Nos bals sont composés sur mesure : nous jouons en trio ou en quartet, avec un répertoire pensé pour un bal de jusqu’à deux heures, en deux sets.</p>
     <div class="grille-musiciens">
       <article class="revelar">
-        <img src="img/clari.jpg" alt="Clari au chant" loading="lazy">
+        <div class="midia">
+          <img src="img/clari.jpg" alt="Clari au chant" loading="lazy">
+          <video class="video-artiste" muted loop playsinline preload="none" aria-hidden="true"><source src="video/clari.mp4" type="video/mp4"></video>
+        </div>
         <h3>Clari</h3>
         <p class="role">Chant et percussions</p>
       </article>
       <article class="revelar" style="transition-delay:.15s">
-        <img src="img/seba-sanfona.jpg" alt="Seba Sanfona à l’accordéon" loading="lazy">
+        <div class="midia">
+          <img src="img/seba-sanfona.jpg" alt="Seba Sanfona à l’accordéon" loading="lazy">
+          <video class="video-artiste" muted loop playsinline preload="none" aria-hidden="true"><source src="video/seba-sanfona.mp4" type="video/mp4"></video>
+        </div>
         <h3>Seba Sanfona</h3>
         <p class="role">Accordéon et chant</p>
       </article>
       <article class="revelar" style="transition-delay:.3s">
-        <img src="img/leo-luquezi.jpg" alt="Léo Luquezi au pandeiro" loading="lazy">
+        <div class="midia">
+          <img src="img/leo-luquezi.jpg" alt="Léo Luquezi au pandeiro" loading="lazy">
+          <video class="video-artiste" muted loop playsinline preload="none" aria-hidden="true"><source src="video/leo-luquezi.mp4" type="video/mp4"></video>
+        </div>
         <h3>Léo Luquezi</h3>
         <p class="role">Zabumba, percussions et chant</p>
       </article>
       <article class="revelar" style="transition-delay:.45s">
-        <img src="img/leo-correa.jpg" alt="Léo Corrêa à la rabeca" loading="lazy">
+        <div class="midia">
+          <img src="img/leo-correa.jpg" alt="Léo Corrêa à la rabeca" loading="lazy">
+        </div>
         <h3>Léo Corrêa</h3>
         <p class="role">Rabeca, chant et percussions</p>
       </article>
@@ -207,6 +218,27 @@
       setTimeout(() => { bt.textContent = 'Copier'; }, 2000);
     });
   });
+</script>
+<script>
+  // Vídeos dos músicos: computador = passar o mouse; celular = toca quando aparece na tela
+  (() => {
+    const midias = [...document.querySelectorAll('.midia')].filter(m => m.querySelector('video'));
+    const tocar = m => { const v = m.querySelector('video'); v.play().then(() => m.classList.add('joue')).catch(() => {}); };
+    const parar = m => { const v = m.querySelector('video'); m.classList.remove('joue'); v.pause(); };
+    const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (temMouse) {
+      midias.forEach(m => {
+        m.addEventListener('mouseenter', () => tocar(m));
+        m.addEventListener('mouseleave', () => { parar(m); m.querySelector('video').currentTime = 0; });
+      });
+    } else if (!menosMovimento) {
+      const obs = new IntersectionObserver(entradas => {
+        entradas.forEach(e => e.isIntersecting ? tocar(e.target) : parar(e.target));
+      }, { threshold: 0.6 });
+      midias.forEach(m => obs.observe(m));
+    }
+  })();
 </script>
 </body>
 </html>

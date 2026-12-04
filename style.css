@@ -119,7 +119,8 @@ h2 { margin: 0 0 22px; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }
 .galerie { max-width: 1200px; margin: 0 auto; padding: 24px 32px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-auto-rows: 280px; gap: 16px; }
 .galerie img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
 .galerie .large { grid-column: span 2; height: 464px; }
-.galerie .haute { grid-column: 3; grid-row: 1 / span 2; }
+.galerie .coluna { grid-column: 3; grid-row: 1 / span 2; display: grid; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 0; }
+.galerie .coluna img { min-height: 0; }
 .galerie { grid-template-rows: 464px 280px; }
 
 /* Écouter */
@@ -181,13 +182,13 @@ footer .copy { font-size: 14px; }
   #bal .feuille-2 { width: 76px; height: 152px; right: 20%; bottom: -22px; }
   #contact .soleil { width: 64px; height: 64px; top: -40px; right: 6%; }
   .galerie { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; padding: 0; }
-  .galerie .large { grid-column: span 2; height: auto; }
-  .galerie .haute { grid-column: auto; grid-row: span 2; }
+  .galerie .large { grid-column: span 2; grid-row: span 2; height: 100%; }
+  .galerie .coluna { grid-column: span 2; grid-row: auto; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
 }
 @media (max-width: 520px) {
   .galerie { grid-template-columns: 1fr; grid-auto-rows: 260px; }
-  .galerie .large, .galerie .haute { grid-column: auto; grid-row: auto; }
-  .galerie .haute { height: 420px; }
+  .galerie .large { grid-column: auto; grid-row: auto; height: 100%; }
+  .galerie .coluna { grid-column: auto; grid-row: span 2; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   .agenda { padding: 40px 32px; }
 }
 /* ===== ANIMAÇÕES ===== */

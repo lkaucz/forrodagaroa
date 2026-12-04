@@ -213,6 +213,55 @@ footer .copy { font-size: 14px; }
 .revelar { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
 .revelar.visivel { opacity: 1; transform: none; }
 
+/* ===== INSTRUMENTOS: animação ao clicar ===== */
+/* Triângulo: o bastão bate e o triângulo balança pendurado */
+.tri-corpo { transform-box: fill-box; transform-origin: 50% 0; }
+.tri-bastao { transform-box: fill-box; transform-origin: 100% 0; }
+@keyframes bastao-bate {
+  0%   { transform: rotate(0); }
+  20%  { transform: rotate(-22deg); }
+  35%  { transform: rotate(2deg); }
+  55%  { transform: rotate(-16deg); }
+  70%  { transform: rotate(2deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes triangulo-balanca {
+  0%, 30% { transform: rotate(0); }
+  42%  { transform: rotate(7deg); }
+  58%  { transform: rotate(-5deg); }
+  72%  { transform: rotate(3deg); }
+  86%  { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0); }
+}
+.instr-triangle.tocando .tri-bastao { animation: bastao-bate .7s ease-in-out; }
+.instr-triangle.tocando .tri-corpo { animation: triangulo-balanca 1.2s ease-out; }
+
+/* Zabumba: treme */
+@keyframes zabumba-treme {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  10% { transform: translate(-3px, 1px) rotate(-2deg); }
+  20% { transform: translate(3px, -1px) rotate(2deg); }
+  30% { transform: translate(-3px, 0) rotate(-1.5deg); }
+  40% { transform: translate(3px, 1px) rotate(1.5deg); }
+  55% { transform: translate(-2px, 0) rotate(-1deg); }
+  70% { transform: translate(2px, 0) rotate(1deg); }
+  85% { transform: translate(-1px, 0) rotate(0); }
+}
+.instr-zabumba.tocando svg { animation: zabumba-treme .55s linear; }
+
+/* Sanfona: fecha e abre o fole */
+@keyframes sanfona-fole {
+  0%   { transform: scaleX(1); }
+  35%  { transform: scaleX(.7); }
+  70%  { transform: scaleX(1.06); }
+  85%  { transform: scaleX(.98); }
+  100% { transform: scaleX(1); }
+}
+.instr-sanfona svg { transform-origin: 50% 50%; }
+.instr-sanfona.tocando svg { animation: sanfona-fole .8s ease-in-out; }
+
+.instrument:hover svg { filter: drop-shadow(0 3px 0 rgba(43, 26, 18, .15)); }
+
 /* Respeita quem pediu "reduzir movimento" no sistema — manter no FIM do arquivo */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

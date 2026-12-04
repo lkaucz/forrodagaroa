@@ -71,6 +71,16 @@ header .logo img { height: 50px; display: block; }
 .photo-hero img { position: relative; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; display: block; border-radius: 42% 58% 36% 64% / 38% 44% 56% 62%; }
 .photo-hero .cactus { position: absolute; left: 0; bottom: 48px; }
 
+/* Instrumentos em xilogravura abaixo da foto do topo */
+.instruments-hero { position: absolute; top: calc(100% - 28px); left: 40px; right: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; padding: 0 2% 0 6%; }
+#top { padding-bottom: 130px; }
+.instrument { appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; justify-self: center; -webkit-tap-highlight-color: transparent; }
+.instrument svg { display: block; width: 100%; height: auto; overflow: visible; }
+.instr-triangle { width: 70px; justify-self: start; transform: rotate(-6deg); }
+.instr-zabumba { width: 96px; margin-top: 46px; margin-right: 24px; transform: rotate(3deg); }
+.instr-sanfona { width: 112px; justify-self: end; margin-top: 4px; margin-right: -12px; transform: rotate(-14deg); }
+.instrument:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; }
+
 /* Vagues */
 .vague { display: block; width: 100%; height: 56px; }
 
@@ -154,6 +164,11 @@ footer .copy { font-size: 14px; }
   .photo-hero { padding: 20px 10px 26px 18px; }
   .photo-hero .blob { width: 92%; height: 90%; }
   .photo-hero .soleil { width: 64px; height: 64px; top: -6px; right: 4%; }
+  .instruments-hero { top: calc(100% - 14px); left: 18px; right: 10px; padding: 0 4%; }
+  #top { padding-bottom: 96px; }
+  .instr-triangle { width: 48px; }
+  .instr-zabumba { width: 66px; margin-top: 28px; margin-right: 16px; }
+  .instr-sanfona { width: 80px; margin-right: -4px; }
   #bal .visuel { padding: 14px; }
   #bal .feuille-1 { width: 100px; height: 200px; left: -18px; top: -20px; }
   #bal .feuille-2 { width: 76px; height: 152px; right: 20%; bottom: -22px; }

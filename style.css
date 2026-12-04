@@ -141,6 +141,13 @@ h2 { margin: 0 0 22px; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }
 .agenda .note { margin: 18px 0 0; font-size: 15px; }
 
 /* Contact */
+.email-bloc { cursor: auto; gap: 10px 12px; padding-right: 10px; flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 520px) { .email-bloc { font-size: 15px; padding-left: 18px; } }
+.email-texte { user-select: all; -webkit-user-select: all; }
+.copier { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; background: var(--accent); color: var(--creme-clair); padding: 7px 14px; border-radius: 16px 20px 15px 21px / 18px 15px 20px 16px; }
+.copier:hover { background: var(--accent-fonce); }
+.agenda-texte { margin: 0; font-size: 18px; }
+.agenda-texte a { font-weight: 700; }
 #contact { position: relative; background: var(--accent); color: var(--creme-clair); }
 #contact .soleil { position: absolute; right: 7%; top: 36px; width: 180px; height: 180px; background: var(--moutarde); border-radius: 52% 48% 45% 55% / 48% 55% 45% 52%; }
 #contact .cactus { position: absolute; right: 18%; bottom: 96px; }

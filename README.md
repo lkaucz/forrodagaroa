@@ -113,7 +113,6 @@ Para fazer outro elemento surgir ao rolar, acrescente `class="revelar"` nele.
 
 ## 📋 Pendências
 
-- [ ] `[LIEN YOUTUBE]` (2×): trocar pelo link dos vídeos e trocar o `href="#ecouter"` de cada um
 - [ ] Link das fotos de imprensa: o texto está `PLIEN DRIVE] →` e o link ainda leva a `#contact`
 - [ ] Vídeo do **Léo Corrêa** (rabeca)
 

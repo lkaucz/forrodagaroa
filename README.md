@@ -113,7 +113,7 @@ Para fazer outro elemento surgir ao rolar, acrescente `class="revelar"` nele.
 
 ## 📋 Pendências
 
-- [ ] Link das fotos de imprensa: o texto está `PLIEN DRIVE] →` e o link ainda leva a `#contact`
+- [ ] Link das fotos de imprensa (Drive): está **comentado** no `index.html`, na seção `PHOTOS`. Para ativar, apague o `<!--` e o `-->` em volta e troque `ENDERECO_DO_DRIVE` pelo link da pasta
 - [ ] Vídeo do **Léo Corrêa** (rabeca)
 
 ---

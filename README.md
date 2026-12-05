@@ -15,7 +15,7 @@ index.html      → conteúdo: textos, links, fotos, vídeos e os scripts
 style.css       → visual: cores, fontes, tamanhos, animações
 img/            → fotos e logos
 video/          → vídeos curtos dos músicos (sem som)
-audio/          → sons dos instrumentos (triângulo, pandeiro, sanfona)
+audio/          → sons dos instrumentos (triângulo, zabumba, sanfona)
 .nojekyll       → faz o GitHub Pages publicar os arquivos como estão
 ```
 
@@ -105,7 +105,7 @@ Sem isso, o navegador de quem já visitou pode misturar HTML novo com CSS antigo
 
 Para fazer outro elemento surgir ao rolar, acrescente `class="revelar"` nele.
 
-**Sons dos instrumentos:** ficam em `audio/` (MP3 mono, ~1 s, ~20 KB). Foram tirados de vídeos da banda com separação de faixas. Para trocar um som, suba um MP3 novo com o **mesmo nome** (`triangulo.mp3`, `pandeiro.mp3` ou `sanfona.mp3`). A ligação entre cada ícone e o seu som está no script `sons` no fim do `index.html`.
+**Sons dos instrumentos:** ficam em `audio/` (MP3 mono, ~1 s, ~20 KB). Foram tirados de vídeos da banda com separação de faixas. Para trocar um som, suba um MP3 novo com o **mesmo nome** (`triangulo.mp3`, `zabumba.mp3` ou `sanfona.mp3`). A ligação entre cada ícone e o seu som está no script `sons` no fim do `index.html`.
 
 **Acessibilidade:** quem ativa "reduzir movimento" no sistema não vê as animações (regra `prefers-reduced-motion` no fim do `style.css`). Esse bloco deve continuar **sempre no final** do arquivo.
 

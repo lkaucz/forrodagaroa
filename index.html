@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026-12-04b">
+<link rel="stylesheet" href="style.css?v=2026-12-05">
 </head>
 <body>
   
@@ -153,14 +153,22 @@
   <div class="videos-bloc">
     <h2 class="revelar">Écouter &amp; voir</h2>
     <div class="videos">
-      <a class="video video-1 revelar" href="https://www.youtube.com/shorts/Z6wBaTdDn_s" target="_blank" rel="noopener">
-        <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#2B1A12"/></svg></span>
-        <span>Forró da Garoa 2025</span>
-      </a>
-      <a class="video video-2 revelar" style="transition-delay:.15s" href="https://www.youtube.com/shorts/TxW3QQNoH3A" target="_blank" rel="noopener">
-        <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#2B1A12"/></svg></span>
-        <span>Forró dos Palmares 2026</span>
-      </a>
+      <button class="disco disco-1 revelar" type="button" data-yt="Z6wBaTdDn_s" aria-label="Lire la vidéo : Forró da Garoa 2025">
+        <span class="vinyle" aria-hidden="true"><span class="rotulo"></span></span>
+        <span class="pochette">
+          <img src="https://i.ytimg.com/vi/Z6wBaTdDn_s/sddefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Z6wBaTdDn_s/hqdefault.jpg'" alt="" loading="lazy">
+          <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#2B1A12"/></svg></span>
+          <span class="disco-titre">Forró da Garoa 2025</span>
+        </span>
+      </button>
+      <button class="disco disco-2 revelar" style="transition-delay:.15s" type="button" data-yt="TxW3QQNoH3A" aria-label="Lire la vidéo : Forró dos Palmares 2026">
+        <span class="vinyle" aria-hidden="true"><span class="rotulo"></span></span>
+        <span class="pochette">
+          <img src="https://i.ytimg.com/vi/TxW3QQNoH3A/sddefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TxW3QQNoH3A/hqdefault.jpg'" alt="" loading="lazy">
+          <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#2B1A12"/></svg></span>
+          <span class="disco-titre">Forró dos Palmares 2026</span>
+        </span>
+      </button>
     </div>
   </div>
   <aside class="agenda revelar" style="transition-delay:.3s">
@@ -169,6 +177,12 @@
   </aside>
 </section>
 </main>
+
+<!-- Player do YouTube (abre por cima da página ao clicar num disco) -->
+<dialog class="player-video" aria-label="Vidéo">
+  <button class="fechar" type="button" aria-label="Fermer la vidéo">×</button>
+  <div class="player-moldura"></div>
+</dialog>
 
 <!-- ===== CONTACT ===== -->
 <svg class="vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 C150,40 250,26 400,38 C550,50 600,74 760,66 C920,58 980,22 1130,28 C1280,34 1370,58 1440,54 L1440,90 L0,90 Z" fill="#A94A2B"/></svg>
@@ -247,6 +261,28 @@
       }, { threshold: 0.6 });
       midias.forEach(m => obs.observe(m));
     }
+  })();
+</script>
+<script>
+  // Discos: ao clicar, abre o vídeo do YouTube numa janela por cima do site
+  (() => {
+    const dlg = document.querySelector('.player-video');
+    const moldura = dlg.querySelector('.player-moldura');
+    const fechar = () => { moldura.replaceChildren(); if (dlg.open) dlg.close(); };
+    document.querySelectorAll('.disco[data-yt]').forEach(d => {
+      d.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${d.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+        f.title = d.querySelector('.disco-titre').textContent;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        moldura.replaceChildren(f);
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.fechar').addEventListener('click', fechar);
+    dlg.addEventListener('click', e => { if (e.target === dlg) fechar(); }); // clique fora fecha
+    dlg.addEventListener('close', () => moldura.replaceChildren());       // Esc também para o vídeo
   })();
 </script>
 </body>

@@ -131,14 +131,41 @@ h2 { margin: 0 0 22px; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }
 #ecouter { padding-top: 24px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 56px; }
 #ecouter .videos-bloc { flex: 2 1 520px; min-width: 0; }
 #ecouter h2 { margin-bottom: 28px; }
-.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
-.video { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; font-weight: 600; text-decoration: none; }
-.video-1 { background: var(--texte); color: var(--creme); border-radius: 46% 54% 40% 60% / 52% 42% 58% 48%; }
-.video-2 { background: var(--accent); color: var(--creme-clair); border-radius: 58% 42% 52% 48% / 44% 56% 44% 56%; }
-.video:hover { color: inherit; filter: brightness(1.1); }
-.video .play { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-.video-1 .play { background: var(--moutarde); }
-.video-2 .play { background: var(--creme-clair); }
+/* Vídeos do YouTube em formato de disco de vinil: capa (pochette) + disco saindo */
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 230px)); column-gap: 130px; row-gap: 40px; padding-right: 100px; }
+.disco { appearance: none; border: 0; padding: 0; background: none; font: inherit; color: var(--creme-clair); cursor: pointer; position: relative; display: block; width: 100%; aspect-ratio: 1; text-align: left; }
+.pochette { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; background: var(--texte); box-shadow: 0 10px 24px rgba(43, 26, 18, .25); z-index: 1; }
+.pochette img { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%) scale(1.78); } /* a capa do short vem com faixas pretas: o zoom mostra só o vídeo */
+.pochette::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(43,26,18,.8), rgba(43,26,18,0) 50%); }
+.disco .play { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--moutarde); transition: transform .25s ease; }
+.disco-2 .play { background: var(--creme-clair); }
+.disco-titre { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 14px; font-weight: 700; font-size: 17px; line-height: 1.25; }
+.vinyle { position: absolute; top: 4%; left: 4%; width: 92%; height: 92%; border-radius: 50%; z-index: 0; transform: translateX(34%); transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  background:
+    radial-gradient(circle, #111 0 3%, transparent 3.2%),
+    radial-gradient(circle, transparent 0 31%, #0d0b0a 31.5% 33%, transparent 33.5%),
+    repeating-radial-gradient(circle, #1b1714 0 1.2px, #2a2420 1.6px 2.6px),
+    #1b1714;
+  box-shadow: inset 0 0 0 2px #0d0b0a, 0 6px 16px rgba(43, 26, 18, .3); }
+.vinyle::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 15%, rgba(255,255,255,.10) 20%, transparent 26% 65%, rgba(255,255,255,.07) 70%, transparent 76%); }
+.rotulo { position: absolute; top: 50%; left: 50%; width: 32%; height: 32%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #111 0 9%, var(--accent) 10% 100%); box-shadow: inset 0 0 0 3px var(--moutarde); }
+.disco-2 .rotulo { background: radial-gradient(circle, #111 0 9%, var(--moutarde) 10% 100%); box-shadow: inset 0 0 0 3px var(--accent); }
+@keyframes girar { to { transform: translateX(58%) rotate(360deg); } }
+.disco:hover .vinyle, .disco:focus-visible .vinyle { transform: translateX(58%); animation: girar 2.4s linear infinite; }
+.disco:hover .play { transform: translate(-50%, -50%) scale(1.1); }
+.disco:focus-visible { outline: 3px dashed var(--accent); outline-offset: 6px; }
+
+/* Janela do player */
+.player-video { padding: 0; border: 0; background: transparent; width: min(92vw, calc(86vh * 9 / 16)); overflow: visible; }
+.player-video::backdrop { background: rgba(28, 18, 12, .82); }
+.player-moldura { aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
+.player-moldura iframe { width: 100%; height: 100%; border: 0; display: block; }
+.fechar { position: absolute; top: -14px; right: -14px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: var(--creme-clair); color: var(--texte); font-size: 28px; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+@media (max-width: 860px) {
+  .videos { grid-template-columns: minmax(0, 220px); justify-content: start; padding-right: 0; row-gap: 32px; }
+  .vinyle { transform: translateX(30%); }
+  .fechar { top: -54px; right: 0; }
+}
 .agenda { flex: 1 1 300px; min-width: 0; background: var(--moutarde); padding: 48px 44px; border-radius: 60px 96px 70px 104px / 84px 60px 104px 72px; }
 .agenda h3 { margin: 0 0 18px; font-size: 32px; line-height: 1.1; }
 .agenda ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }

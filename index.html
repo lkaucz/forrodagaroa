@@ -197,9 +197,18 @@
   document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
 </script>
 <script>
-  // Instrumentos: ao clicar, toca a animação (triângulo, zabumba, sanfona)
+  // Instrumentos: ao clicar, toca o som e a animação (triângulo, zabumba/pandeiro, sanfona)
+  const sons = {
+    'instr-triangle': 'audio/triangulo.mp3',
+    'instr-zabumba':  'audio/pandeiro.mp3',
+    'instr-sanfona':  'audio/sanfona.mp3'
+  };
   document.querySelectorAll('.instrument').forEach(btn => {
+    const chave = Object.keys(sons).find(c => btn.classList.contains(c));
+    const som = chave ? new Audio(sons[chave]) : null;
+    if (som) { som.preload = 'auto'; som.volume = 0.8; }
     btn.addEventListener('click', () => {
+      if (som) { som.currentTime = 0; som.play().catch(() => {}); } // recomeça se clicar de novo
       btn.classList.remove('tocando');
       void btn.offsetWidth; // reinicia a animação se clicar de novo
       btn.classList.add('tocando');

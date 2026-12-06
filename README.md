@@ -111,6 +111,12 @@ Para fazer outro elemento surgir ao rolar, acrescente `class="revelar"` nele.
 
 ---
 
+## 📊 Visitas
+
+O site conta as visitas com o **GoatCounter**, que não usa cookies e por isso dispensa o aviso de cookies. Para ver os números, entre no painel: **https://forrodagaroa.goatcounter.com**. A linha do contador fica no fim do `index.html`, logo antes de `</body>`.
+
+---
+
 ## 📋 Pendências
 
 - [ ] Link das fotos de imprensa (Drive): está **comentado** no `index.html`, na seção `PHOTOS`. Para ativar, apague o `<!--` e o `-->` em volta e troque `ENDERECO_DO_DRIVE` pelo link da pasta

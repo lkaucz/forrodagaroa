@@ -16,6 +16,7 @@ style.css       → visual: cores, fontes, tamanhos, animações
 img/            → fotos e logos
 video/          → vídeos curtos dos músicos (sem som)
 audio/          → sons dos instrumentos (triângulo, zabumba, sanfona)
+jeu/            → minijogo « Forró da Garoa — Desvia! » (cópia do repositório forrodagaroa_game)
 .nojekyll       → faz o GitHub Pages publicar os arquivos como estão
 ```
 
@@ -32,6 +33,7 @@ Cada seção começa com um comentário. Use **Ctrl+F** para encontrar:
 | `MUSICIENS` | cards dos músicos (foto + vídeo) |
 | `PHOTOS` | galeria |
 | `ÉCOUTER & VOIR` | vídeos do YouTube e próximos bals |
+| `MINI-JEU` | o minijogo em pixel art (janela com o jogo da pasta `jeu/`) |
 | `CONTACT` | e-mail, Instagram, Facebook e rodapé |
 
 ---

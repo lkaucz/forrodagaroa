@@ -20,6 +20,8 @@ jeu/            → minijogo « Forró da Garoa — Desvia! » (cópia do reposi
 .nojekyll       → faz o GitHub Pages publicar os arquivos como estão
 ```
 
+> **Atualizar o minijogo:** o código-fonte fica no repositório [forrodagaroa_game](https://github.com/lkaucz/forrodagaroa_game). Depois de gerar o `index.html` lá, copie-o por cima de `jeu/index.html` aqui — os dois arquivos devem ficar idênticos.
+
 ### Seções do `index.html`
 
 Cada seção começa com um comentário. Use **Ctrl+F** para encontrar:

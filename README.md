@@ -1,151 +1,151 @@
-# Forró da Garoa — site
+# Forró da Garoa — website
 
-Site oficial do **Forró da Garoa**, bal de forró pé de serra em Nantes.
+Official website of **Forró da Garoa**, a *forró pé de serra* dance band (bal) in Nantes.
 
-🌐 **No ar em:** https://lkaucz.github.io/forrodagaroa/
+🌐 **Live at:** https://lkaucz.github.io/forrodagaroa/
 
-Site estático feito em HTML, CSS e um pouco de JavaScript, sem framework e sem etapa de build. Ele é publicado automaticamente pelo **GitHub Pages**: cada alteração enviada para a branch `main` aparece no site em 1–2 minutos.
+Static site built with HTML, CSS and a little JavaScript, with no framework and no build step. It is published automatically by **GitHub Pages**: every change pushed to the `main` branch shows up on the site within 1–2 minutes.
 
 ---
 
-## 📁 Estrutura
+## 📁 Structure
 
 ```
-index.html      → conteúdo: textos, links, fotos e vídeos
-style.css       → visual: cores, fontes, tamanhos, animações
-script.js       → interações: surgir ao rolar, sons dos instrumentos, botão Copier, vídeos dos músicos, player do YouTube
-img/            → fotos e logos
-video/          → vídeos curtos dos músicos (sem som)
-audio/          → sons dos instrumentos (triângulo, zabumba, sanfona)
-jeu/            → minijogo « Forró da Garoa — Desvia! » (cópia do repositório forrodagaroa_game)
-.nojekyll       → faz o GitHub Pages publicar os arquivos como estão
+index.html      → content: text, links, photos and videos
+style.css       → look: colours, fonts, sizes, animations
+script.js       → interactions: reveal on scroll, instrument sounds, Copier button, musician videos, YouTube player
+img/            → photos and logos
+video/          → short musician clips (no sound)
+audio/          → instrument sounds (triangle, zabumba, accordion)
+jeu/            → mini-game « Forró da Garoa — Desvia! » (copy of the forrodagaroa_game repository)
+.nojekyll       → makes GitHub Pages publish the files as they are
 ```
 
-> **Atualizar o minijogo:** o código-fonte fica no repositório [forrodagaroa_game](https://github.com/lkaucz/forrodagaroa_game). Depois de gerar o `index.html` lá, copie-o por cima de `jeu/index.html` aqui — os dois arquivos devem ficar idênticos.
+> **Updating the mini-game:** its source code lives in the [forrodagaroa_game](https://github.com/lkaucz/forrodagaroa_game) repository. After building `index.html` there, copy it over `jeu/index.html` here — the two files must be identical.
 
-### Seções do `index.html`
+### Sections of `index.html`
 
-Cada seção começa com um comentário. Use **Ctrl+F** para encontrar:
+Each section starts with a comment. Use **Ctrl+F** to find it:
 
-| Comentário | O que tem |
+| Comment | What it contains |
 |---|---|
-| `EN-TÊTE` | logo e menu |
-| `OUVERTURE` | título principal, foto do topo e instrumentos em xilogravura |
-| `BANDEAU CHIFFRES` | faixa terracota (Bal forró · Tout public · Musique brésilienne) |
-| `LE BAL` | descrição do grupo, repertório e ritmos |
-| `MUSICIENS` | cards dos músicos (foto + vídeo) |
-| `PHOTOS` | galeria |
-| `ÉCOUTER & VOIR` | vídeos do YouTube e próximos bals |
-| `MINI-JEU` | o minijogo em pixel art (janela com o jogo da pasta `jeu/`) |
-| `CONTACT` | e-mail, Instagram, Facebook e rodapé |
+| `EN-TÊTE` | logo and menu |
+| `OUVERTURE` | main title, top photo and woodcut-style instruments |
+| `BANDEAU CHIFFRES` | terracotta strip (Bal forró · Tout public · Musique brésilienne) |
+| `LE BAL` | description of the band, repertoire and rhythms |
+| `MUSICIENS` | musician cards (photo + video) |
+| `PHOTOS` | gallery |
+| `ÉCOUTER & VOIR` | YouTube videos and upcoming bals |
+| `MINI-JEU` | the pixel-art mini-game (window showing the game from the `jeu/` folder) |
+| `CONTACT` | e-mail, Instagram, Facebook and footer |
 
 ---
 
-## ✏️ Como editar
+## ✏️ How to edit
 
-### Pelo GitHub (mais simples)
-1. Abra o arquivo (ex.: `index.html`) e clique no lápis ✏️.
-2. Use **Ctrl+F** para achar o trecho.
-3. Faça a mudança e clique em **Commit changes**.
+### On GitHub (easiest)
+1. Open the file (e.g. `index.html`) and click the pencil ✏️.
+2. Use **Ctrl+F** to find the part you want.
+3. Make the change and click **Commit changes**.
 
-### Mudanças comuns
+### Common changes
 
-**Texto:** troque só o que está entre as tags, por exemplo `<p>texto aqui</p>`.
+**Text:** change only what is between the tags, for example `<p>text here</p>`.
 
-**Link:** troque o endereço no `href="..."`. Para abrir numa nova guia, acrescente `target="_blank" rel="noopener"`.
+**Link:** change the address in `href="..."`. To open it in a new tab, add `target="_blank" rel="noopener"`.
 
-**Foto:** suba a imagem nova em `img/` (**Add file → Upload files**).
-- Com o **mesmo nome** da antiga, ela substitui a anterior. Aumente também o número de versão no HTML (ex.: `seba-sanfona.jpg?v=2` → `?v=3`), senão quem já visitou o site continua vendo a foto antiga.
-- Tamanho recomendado para os músicos: **900 × 1200 px** (formato 3:4), em JPG com menos de 300 KB.
+**Photo:** upload the new image to `img/` (**Add file → Upload files**).
+- With the **same name** as the old one, it replaces it. Also bump the version number in the HTML (e.g. `seba-sanfona.jpg?v=2` → `?v=3`), otherwise returning visitors keep seeing the old photo.
+- Recommended size for the musicians: **900 × 1200 px** (3:4 format), JPG under 300 KB.
 
-**Cores:** ficam todas no topo do `style.css`, dentro de `:root`:
+**Colours:** they are all at the top of `style.css`, inside `:root`:
 ```css
---accent: #A94A2B;    /* terracota */
---vert: #2F4A3A;      /* verde */
---moutarde: #E5AE45;  /* mostarda */
---creme: #F4E7D0;     /* fundo */
---texte: #2B1A12;     /* texto */
+--accent: #A94A2B;    /* terracotta */
+--vert: #2F4A3A;      /* green */
+--moutarde: #E5AE45;  /* mustard */
+--creme: #F4E7D0;     /* background */
+--texte: #2B1A12;     /* text */
 ```
 
-### ⚠️ Cache do navegador
-Sempre que mudar o `style.css`, aumente a versão no `<head>` do `index.html`:
+### ⚠️ Browser cache
+Whenever you change `style.css`, bump its version in the `<head>` of `index.html`:
 ```html
 <link rel="stylesheet" href="style.css?v=2026-12-04b">
 ```
-Sem isso, o navegador de quem já visitou pode misturar HTML novo com CSS antigo, e o layout quebra.
+Otherwise returning visitors' browsers may mix new HTML with old CSS, and the layout breaks.
 
-O mesmo vale para o `script.js`: ao mudar, aumente a versão na linha do fim do `index.html`:
+The same goes for `script.js`: when you change it, bump the version on the line at the end of `index.html`:
 ```html
 <script src="script.js?v=2026-12-12"></script>
 ```
 
 ---
 
-## 🎬 Vídeos dos músicos
+## 🎬 Musician videos
 
-- **Computador:** o vídeo toca ao passar o mouse sobre o card e para ao tirar o mouse.
-- **Celular:** o vídeo toca sozinho quando o card aparece na tela e para quando sai.
-- Os vídeos são **sem som**, porque os navegadores bloqueiam vídeo com som que começa sozinho.
-- Se o vídeo não carregar, ou se o celular estiver em modo economia de bateria, aparece a foto normalmente.
+- **Computer:** the video plays while the mouse is over the card and stops when it leaves.
+- **Phone:** the video plays by itself when the card comes into view and stops when it leaves.
+- The videos have **no sound**, because browsers block autoplaying videos with sound.
+- If the video doesn't load, or the phone is in battery-saver mode, the photo is shown as usual.
 
-**Para adicionar ou trocar um vídeo:**
-1. Prepare um clipe de 5–10 s, sem som, em **3:4**, 540 × 720 px, MP4 (H.264), com até ~1,5 MB. Com o [ffmpeg](https://ffmpeg.org):
+**To add or replace a video:**
+1. Prepare a 5–10 s clip, without sound, in **3:4**, 540 × 720 px, MP4 (H.264), up to ~1.5 MB. With [ffmpeg](https://ffmpeg.org):
    ```bash
    ffmpeg -i original.mp4 -an -vf "crop=1080:1440:0:240,scale=540:720" \
-     -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart video/nome.mp4
+     -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart video/name.mp4
    ```
-   O `240` controla a altura do recorte: quanto maior o número, mais para baixo.
-2. Suba o arquivo em `video/`.
-3. No card do músico, dentro de `<div class="midia">`, logo abaixo da `<img>`, acrescente:
+   The `240` sets the height of the crop: the larger the number, the lower the crop.
+2. Upload the file to `video/`.
+3. In the musician's card, inside `<div class="midia">`, right below the `<img>`, add:
    ```html
-   <video class="video-artiste" muted loop playsinline preload="none" aria-hidden="true"><source src="video/nome.mp4" type="video/mp4"></video>
+   <video class="video-artiste" muted loop playsinline preload="none" aria-hidden="true"><source src="video/name.mp4" type="video/mp4"></video>
    ```
 
 ---
 
-## ✨ Elementos interativos
+## ✨ Interactive elements
 
-| Elemento | Onde | Comportamento |
+| Element | Where | Behaviour |
 |---|---|---|
-| Surgir ao rolar | seções com a classe `revelar` | o elemento aparece suavemente ao entrar na tela |
-| Instrumentos | abaixo da foto do topo | clique: toca o som e anima — o triângulo balança, a zabumba treme, a sanfona fecha e abre |
-| Vídeos | cards dos músicos | veja acima |
-| Botão **Copier** | contato | copia o e-mail com um clique |
-| Folhas e sol | ao redor das fotos | balançam e flutuam suavemente |
+| Reveal on scroll | sections with the `revelar` class | the element fades in when it enters the screen |
+| Instruments | below the top photo | click: plays the sound and animates — the triangle swings, the zabumba shakes, the accordion closes and opens |
+| Videos | musician cards | see above |
+| **Copier** button | contact | copies the e-mail address in one click |
+| Leaves and sun | around the photos | sway and float gently |
 
-Para fazer outro elemento surgir ao rolar, acrescente `class="revelar"` nele.
+To make another element reveal on scroll, add `class="revelar"` to it.
 
-**Sons dos instrumentos:** ficam em `audio/` (MP3 mono, ~1 s, ~20 KB). Foram tirados de vídeos da banda com separação de faixas. Para trocar um som, suba um MP3 novo com o **mesmo nome** (`triangulo.mp3`, `zabumba.mp3` ou `sanfona.mp3`). A ligação entre cada ícone e o seu som está na lista `sons`, dentro da função `instrumentos` do `script.js`.
+**Instrument sounds:** they are in `audio/` (mono MP3, ~1 s, ~20 KB), taken from the band's videos with stem separation. To replace a sound, upload a new MP3 with the **same name** (`triangulo.mp3`, `zabumba.mp3` or `sanfona.mp3`). The link between each icon and its sound is the `sons` list, inside the `instrumentos` function in `script.js`.
 
-**Acessibilidade:** quem ativa "reduzir movimento" no sistema não vê as animações (regra `prefers-reduced-motion` no fim do `style.css`). Esse bloco deve continuar **sempre no final** do arquivo.
-
----
-
-## 📊 Visitas
-
-O site conta as visitas com o **GoatCounter**, que não usa cookies e por isso dispensa o aviso de cookies. Para ver os números, entre no painel: **https://forrodagaroa.goatcounter.com**. A linha do contador fica no fim do `index.html`, logo antes de `</body>`.
+**Accessibility:** people who turn on "reduce motion" in their system don't see the animations (`prefers-reduced-motion` rule at the end of `style.css`). That block must **always stay at the end** of the file.
 
 ---
 
-## 📋 Pendências
+## 📊 Visits
 
-- [ ] Link das fotos de imprensa (Drive): está **comentado** no `index.html`, na seção `PHOTOS`. Para ativar, apague o `<!--` e o `-->` em volta e troque `ENDERECO_DO_DRIVE` pelo link da pasta
-- [ ] Vídeo do **Léo Corrêa** (rabeca)
+The site counts visits with **GoatCounter**, which uses no cookies, so no cookie banner is needed. To see the numbers, open the dashboard: **https://forrodagaroa.goatcounter.com**. The counter line is at the end of `index.html`, just before `</body>`.
 
 ---
 
-## 🧪 Testar no computador antes de publicar
+## 📋 To do
 
-Com o [VS Code](https://code.visualstudio.com), instale a extensão **Live Server**, abra a pasta e clique em **Go Live**. O site abre no navegador e atualiza a cada vez que você salva.
+- [ ] Press photos link (Drive): it is **commented out** in `index.html`, in the `PHOTOS` section. To enable it, delete the `<!--` and `-->` around it and replace `ENDERECO_DO_DRIVE` with the folder link
+- [ ] Video of **Léo Corrêa** (rabeca)
 
-Ou, no terminal, dentro da pasta:
+---
+
+## 🧪 Testing on your computer before publishing
+
+With [VS Code](https://code.visualstudio.com), install the **Live Server** extension, open the folder and click **Go Live**. The site opens in the browser and reloads every time you save.
+
+Or, in a terminal, inside the folder:
 ```bash
 python3 -m http.server
 ```
-e abra http://localhost:8000
+and open http://localhost:8000
 
 ---
 
-## ↩️ Desfazer uma alteração
+## ↩️ Undoing a change
 
-Todas as versões ficam salvas em **Code → Commits**. Para voltar atrás, abra o commit, copie o conteúdo antigo do arquivo e salve por cima. Ou peça ajuda a alguém com git (`git revert <commit>`).
+Every version is saved under **Code → Commits**. To go back, open the commit, copy the old content of the file and save it over the current one. Or ask someone who knows git for help (`git revert <commit>`).

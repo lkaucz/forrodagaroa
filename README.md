@@ -11,8 +11,9 @@ Site estático feito em HTML, CSS e um pouco de JavaScript, sem framework e sem 
 ## 📁 Estrutura
 
 ```
-index.html      → conteúdo: textos, links, fotos, vídeos e os scripts
+index.html      → conteúdo: textos, links, fotos e vídeos
 style.css       → visual: cores, fontes, tamanhos, animações
+script.js       → interações: surgir ao rolar, sons dos instrumentos, botão Copier, vídeos dos músicos, player do YouTube
 img/            → fotos e logos
 video/          → vídeos curtos dos músicos (sem som)
 audio/          → sons dos instrumentos (triângulo, zabumba, sanfona)
@@ -73,6 +74,11 @@ Sempre que mudar o `style.css`, aumente a versão no `<head>` do `index.html`:
 ```
 Sem isso, o navegador de quem já visitou pode misturar HTML novo com CSS antigo, e o layout quebra.
 
+O mesmo vale para o `script.js`: ao mudar, aumente a versão na linha do fim do `index.html`:
+```html
+<script src="script.js?v=2026-12-12"></script>
+```
+
 ---
 
 ## 🎬 Vídeos dos músicos
@@ -109,7 +115,7 @@ Sem isso, o navegador de quem já visitou pode misturar HTML novo com CSS antigo
 
 Para fazer outro elemento surgir ao rolar, acrescente `class="revelar"` nele.
 
-**Sons dos instrumentos:** ficam em `audio/` (MP3 mono, ~1 s, ~20 KB). Foram tirados de vídeos da banda com separação de faixas. Para trocar um som, suba um MP3 novo com o **mesmo nome** (`triangulo.mp3`, `zabumba.mp3` ou `sanfona.mp3`). A ligação entre cada ícone e o seu som está no script `sons` no fim do `index.html`.
+**Sons dos instrumentos:** ficam em `audio/` (MP3 mono, ~1 s, ~20 KB). Foram tirados de vídeos da banda com separação de faixas. Para trocar um som, suba um MP3 novo com o **mesmo nome** (`triangulo.mp3`, `zabumba.mp3` ou `sanfona.mp3`). A ligação entre cada ícone e o seu som está na lista `sons`, dentro da função `instrumentos` do `script.js`.
 
 **Acessibilidade:** quem ativa "reduzir movimento" no sistema não vê as animações (regra `prefers-reduced-motion` no fim do `style.css`). Esse bloco deve continuar **sempre no final** do arquivo.
 
